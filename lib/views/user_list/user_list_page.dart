@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile1_flutter_coding_test/core/model/users.dart';
+import 'package:mobile1_flutter_coding_test/views/user_list/user_detail_page.dart';
 import 'package:mobile1_flutter_coding_test/views/user_list/user_list_page_vm.dart';
 
 class UserListPage extends ConsumerStatefulWidget{
@@ -46,24 +47,23 @@ class UserListPageState extends ConsumerState<UserListPage> {
                 child: const Icon(Icons.person_outline), // 또는 Icons.account_circle
               ),
               title: Text(u.name),
-              subtitle: Text('${u.email} • ${u.status.name} • ${u.role.name}'),
+              subtitle: Text('${u.status.name} • ${u.role.name}'),
               trailing: IconButton(
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () => notifier.removeUser(u.userId),
               ),
-              onTap: () {
-                // 예시: status 토글
-                final toggled = User(
-                  userId: u.userId,
-                  name: u.name,
-                  email: u.email,
-                  profilePicture: u.profilePicture,
-                  status: u.status == UserStatus.online
-                      ? UserStatus.offline
-                      : UserStatus.online,
-                  role: u.role,
+              onTap: () async {
+                final updated = await Navigator.push<User?>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => UserDetailPage(user: u),
+                  ),
                 );
-                notifier.updateUser(toggled);
+                if (updated != null) {
+                  ref
+                      .read(pUserListPageProvider.notifier)
+                      .updateUser(updated);
+                }
               },
             );
           },
