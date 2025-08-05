@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mobile1_flutter_coding_test/core/model/user_repository.dart';
+import 'package:mobile1_flutter_coding_test/core/model/users_repository.dart';
 import 'package:mobile1_flutter_coding_test/core/model/users.dart';
 import 'package:mobile1_flutter_coding_test/core/utils/load_file.dart';
 
@@ -18,9 +17,11 @@ class UserDetailPageNotifier
   @override
   UserDetailPageState build() {
     _repo = UsersRepository(
-      const LocalDataSource(
+      LocalDataSource<Users>(
         assetPath: 'assets/data/users.json',
-        fileName: 'users.json',
+        fileName:  'users.json',
+        fromJson:  Users.fromJson,
+        toJson:    (u) => u.toJson(),
       ),
     );
 

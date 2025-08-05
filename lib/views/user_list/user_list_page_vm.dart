@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mobile1_flutter_coding_test/core/model/user_repository.dart';
+import 'package:mobile1_flutter_coding_test/core/model/users_repository.dart';
 import 'package:mobile1_flutter_coding_test/core/model/users.dart';
 import 'package:mobile1_flutter_coding_test/core/utils/load_file.dart';
 
@@ -13,10 +13,14 @@ class UserListPageNotifier extends AutoDisposeNotifier<UserListPageState> {
 
   @override
   UserListPageState build() {
-    _repo = UsersRepository(const LocalDataSource(
-      assetPath: 'assets/data/users.json', // 에셋 초기 파일
-      fileName: 'users.json',          // 문서 폴더 파일명
-    ));
+    _repo = UsersRepository(
+      LocalDataSource<Users>(
+        assetPath: 'assets/data/users.json',
+        fileName:  'users.json',
+        fromJson:  Users.fromJson,
+        toJson:    (u) => u.toJson(),
+      ),
+    );
     Future.microtask(_load);
     return const UserListPageState();
   }

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'package:mobile1_flutter_coding_test/views/chat_room_list/chat_room_list_page.dart';
 import 'package:mobile1_flutter_coding_test/views/user_list/user_list_page.dart';
-import 'package:mobile1_flutter_coding_test/views/chat_list/chat_list_page.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -30,7 +29,7 @@ class _HomeWithTabs extends StatefulWidget {
 
 class _HomeWithTabsState extends State<_HomeWithTabs> {
   int _index = 0;                       // 0 = Users, 1 = Chats
-  final _pages = const [UserListPage(), ChatListPage()];
+  final _pages = const [UserListPage(), ChatRoomListPage()];
 
   @override
   Widget build(BuildContext context) {
