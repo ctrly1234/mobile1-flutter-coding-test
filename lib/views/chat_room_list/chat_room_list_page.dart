@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:mobile1_flutter_coding_test/core/model/chat_room.dart';
+import 'package:mobile1_flutter_coding_test/views/chat_room_list/chat_list_page.dart';
 import 'package:mobile1_flutter_coding_test/views/chat_room_list/chat_room_list_page_vm.dart';
 
 class ChatRoomListPage extends ConsumerStatefulWidget {
@@ -62,14 +63,12 @@ class ChatRoomListPageState extends ConsumerState<ChatRoomListPage> {
                   ),
                 ],
               ),
-              trailing: IconButton(
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () => notifier.removeRoom(r.roomId),
-              ),
-              onTap: () {
-                // TODO: 채팅방 상세로 이동 (필요 시 구현)
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Open room: ${r.roomName}')),
+              onTap: ()  {
+                  Navigator.push<ChatRoom?>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ChatListPage(roomId: r.roomId, roomName: r.roomName,),
+                  ),
                 );
               },
             );
